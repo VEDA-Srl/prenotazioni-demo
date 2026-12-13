@@ -39,7 +39,8 @@ function apriModulo(riga, lezione) {
     const messaggio = document.createElement("p");
     messaggio.className = esito.ok ? "esito" : "esito errore";
     messaggio.textContent = esito.ok
-      ? "Prenotato. Ti abbiamo mandato un'email con il link per disdire."
+      ? "Prenotato. Ti abbiamo mandato un'email con il link per disdire." +
+        (esito.rimaste !== null ? ` Lezioni rimaste nel carnet: ${esito.rimaste}.` : "")
       : esito.errore;
     riga.append(messaggio);
     if (esito.ok) {

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnet da 10 lezioni · Studio Respiro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <p class="fascia-demo">Demo: il pagamento è in modalità di prova. Usa la carta 4242 4242 4242 4242, una data futura e un codice qualunque.</p>
+  <main>
+    <h1>Carnet da 10 lezioni</h1>
+    <p>120 € IVA inclusa. Vale per tutte le lezioni dello studio. Prenoti come sempre con la tua
+      email e ogni prenotazione usa una lezione; se disdici in tempo, la lezione torna nel carnet.</p>
+    <form id="acquista" class="pannello-modulo">
+      <label>La tua email <input name="email" type="email" autocomplete="email" required></label>
+      <button>Vai al pagamento</button>
+      <p id="esito" class="esito errore"></p>
+    </form>
+    <p class="nota">Prima di pagare leggi le <a href="/condizioni">condizioni di vendita</a>.</p>
+    <p><a href="/">Torna alle lezioni</a></p>
+  </main>
+  <script>
+    document.getElementById("acquista").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const bottone = e.target.querySelector("button");
+      bottone.disabled = true;
+      const risposta = await fetch("/api/carnet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
+      });
+      const esito = await risposta.json().catch(() => ({ errore: "Qualcosa non ha funzionato. Riprova." }));
+      if (esito.ok) location.href = esito.indirizzo;
+      else { document.getElementById("esito").textContent = esito.errore; bottone.disabled = false; }
+    });
+  </script>
+</body>
+</html>

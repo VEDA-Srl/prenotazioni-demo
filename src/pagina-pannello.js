@@ -15,6 +15,9 @@ export const paginaPannello = `<!doctype html>
     <p class="sottotitolo">Da ieri ai prossimi sette giorni · <a href="/esci">Esci</a></p>
     <div id="lezioni">Carico…</div>
 
+    <h2>Carnet</h2>
+    <div id="carnet">Carico…</div>
+
     <h2>Aggiungi una lezione</h2>
     <form id="nuova" class="pannello-modulo">
       <label>Giorno e ora <input name="inizio" type="datetime-local" required></label>

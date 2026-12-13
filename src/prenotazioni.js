@@ -1,5 +1,6 @@
 import { adessoARoma, minutiFra } from "./date.js";
 import { inviaEmail } from "./email.js";
+import { carnetAttivo } from "./carnet.js";
 
 const ORE_PER_DISDIRE = 3;
 const EMAIL_VALIDA = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -30,10 +31,11 @@ export async function prenota(env, origine, { lezioneId, nome, email }) {
   if (lezione.prenotati >= lezione.posti) return { errore: "La lezione si è appena riempita." };
 
   const codice = codiceCasuale();
+  const carnet = await carnetAttivo(env.DB, email);
   try {
     await env.DB.prepare(
-      "INSERT INTO prenotazioni (lezione_id, nome, email, codice, creata) VALUES (?, ?, ?, ?, ?)",
-    ).bind(lezione.id, nome, email, codice, adessoARoma()).run();
+      "INSERT INTO prenotazioni (lezione_id, nome, email, codice, creata, carnet_id) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(lezione.id, nome, email, codice, adessoARoma(), carnet?.id ?? null).run();
   } catch (e) {
     if (String(e).includes("UNIQUE")) return { errore: "Con questa email hai già prenotato questa lezione." };
     throw e;
@@ -55,10 +57,11 @@ export async function prenota(env, origine, { lezioneId, nome, email }) {
     oggetto: `Prenotazione confermata: ${lezione.tipo}, ${quando(lezione.inizio)}`,
     testo:
       `Ciao ${nome},\n\nti aspettiamo ${quando(lezione.inizio)} per ${lezione.tipo}.\n\n` +
+      (carnet ? `Hai usato una lezione del carnet: ne restano ${carnet.rimaste - 1}.\n\n` : "") +
       `Se non puoi venire, disdici entro tre ore dall'inizio da qui:\n${link}\n\n` +
       `Studio Respiro`,
   });
-  return { ok: true, anteprima };
+  return { ok: true, anteprima, rimaste: carnet ? carnet.rimaste - 1 : null };
 }
 
 /** Disdice la prenotazione legata al codice del link. */

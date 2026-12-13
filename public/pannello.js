@@ -59,7 +59,22 @@ function schedaLezione(l) {
   return scheda;
 }
 
+async function caricaCarnet() {
+  const elenco = await chiama("/api/pannello/carnet");
+  const contenitore = document.getElementById("carnet");
+  contenitore.innerHTML = "";
+  if (!elenco.length) { contenitore.innerHTML = '<p class="nota">Nessun carnet venduto.</p>'; return; }
+  const lista = document.createElement("ul");
+  for (const c of elenco) {
+    const voce = document.createElement("li");
+    voce.textContent = `${c.email}: ${c.rimaste} lezioni rimaste su ${c.lezioni} (dal ${c.creato.slice(8, 10)}/${c.creato.slice(5, 7)})`;
+    lista.append(voce);
+  }
+  contenitore.append(lista);
+}
+
 async function carica() {
+  caricaCarnet();
   const lezioni = await chiama("/api/pannello/lezioni");
   const contenitore = document.getElementById("lezioni");
   contenitore.innerHTML = "";

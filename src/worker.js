@@ -3,6 +3,7 @@ import { prenota, disdici } from "./prenotazioni.js";
 import { passwordGiusta, biscottoDiAccesso, biscottoDiUscita, haAccesso } from "./accesso.js";
 import { lezioniConIscritti, segnaPresenza, aggiungiLezione, annullaLezione, cancellaVecchie } from "./pannello.js";
 import { paginaPannello } from "./pagina-pannello.js";
+import { apriPagamento, riceviAvviso, elencoCarnet } from "./carnet.js";
 
 const html = (testo) => new Response(testo, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 const vaiA = (indirizzo, biscotto) =>
@@ -49,6 +50,14 @@ async function rispondi(request, env) {
     return Response.json(await disdici(env, codice));
   }
 
+  // Il carnet: si apre il pagamento, e il carnet nasce solo quando arriva l'avviso firmato.
+  if (pathname === "/api/carnet" && metodo === "POST") {
+    return Response.json(await apriPagamento(env, url.origin, await request.json()));
+  }
+  if (pathname === "/api/avvisi-pagamento" && metodo === "POST") {
+    return riceviAvviso(env, request);
+  }
+
   // Entrare e uscire dal pannello.
   if (pathname === "/api/entra" && metodo === "POST") {
     const dati = await request.formData();
@@ -64,6 +73,7 @@ async function rispondi(request, env) {
     }
     if (pathname === "/pannello") return html(paginaPannello);
     if (pathname === "/api/pannello/lezioni") return Response.json(await lezioniConIscritti(env.DB));
+    if (pathname === "/api/pannello/carnet") return Response.json(await elencoCarnet(env.DB));
     if (metodo !== "POST") return new Response("Metodo non ammesso", { status: 405 });
     const dati = await request.json();
     if (pathname === "/api/pannello/presenza") return Response.json(await segnaPresenza(env.DB, dati));
