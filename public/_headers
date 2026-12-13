@@ -1,0 +1,7 @@
+# Le pagine di questa cartella le consegna Cloudflare direttamente, senza passare dal
+# programma: le intestazioni per loro si scrivono qui.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY

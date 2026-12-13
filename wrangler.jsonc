@@ -13,6 +13,8 @@
   ],
   // Ogni notte alle 3 (ora di Greenwich) parte la pulizia delle prenotazioni vecchie.
   "triggers": { "crons": ["0 3 * * *"] },
+  // L'indirizzo pubblico: un sottodominio di un dominio già gestito da Cloudflare.
+  "routes": [{ "pattern": "prenotazioni-demo.veda.consulting", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
