@@ -24,7 +24,9 @@ export async function lezioniDellaSettimana(db) {
   const adesso = adessoARoma();
   const fine = piuGiorni(adesso.slice(0, 10), 7);
   const { results } = await db.prepare(
-    `SELECT l.id, l.inizio, l.durata_minuti, l.tipo, l.posti, 0 AS prenotati
+    `SELECT l.id, l.inizio, l.durata_minuti, l.tipo, l.posti,
+            (SELECT COUNT(*) FROM prenotazioni p
+              WHERE p.lezione_id = l.id AND p.disdetta IS NULL) AS prenotati
        FROM lezioni l
       WHERE l.annullata = 0 AND l.inizio >= ? AND l.inizio < ?
       ORDER BY l.inizio`,

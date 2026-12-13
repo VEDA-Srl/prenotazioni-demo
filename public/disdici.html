@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Disdici la prenotazione · Studio Respiro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Disdici la prenotazione</h1>
+    <!-- La disdetta parte solo dal bottone: alcuni programmi di posta aprono da soli i link
+         delle email per controllarli, e un link che disdice subito disdirebbe senza volerlo. -->
+    <p id="messaggio">Vuoi liberare il tuo posto?</p>
+    <button id="conferma" type="button">Sì, disdici</button>
+    <p><a href="/">Torna alle lezioni</a></p>
+  </main>
+  <script>
+    const codice = new URLSearchParams(location.search).get("codice");
+    const bottone = document.getElementById("conferma");
+    const messaggio = document.getElementById("messaggio");
+    bottone.addEventListener("click", async () => {
+      bottone.disabled = true;
+      const risposta = await fetch("/api/disdici", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ codice }),
+      });
+      const esito = await risposta.json().catch(() => ({ errore: "Qualcosa non ha funzionato. Riprova." }));
+      messaggio.textContent = esito.ok ? esito.messaggio : esito.errore;
+      messaggio.className = esito.ok ? "" : "errore";
+      bottone.remove();
+    });
+  </script>
+</body>
+</html>

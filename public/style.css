@@ -59,3 +59,32 @@ button, .bottone {
   display: inline-block;
 }
 button:disabled { opacity: .6; cursor: default; }
+form.prenota {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: .5rem;
+}
+@media (max-width: 34rem) { form.prenota { grid-template-columns: minmax(0, 1fr); } }
+input {
+  font: inherit;
+  padding: .45rem .6rem;
+  border: 1px solid var(--bordo);
+  border-radius: .5rem;
+  background: var(--fondo);
+  color: var(--testo);
+  min-width: 0;
+}
+.esito { grid-column: 1 / -1; margin: 0; }
+.errore { color: var(--pieno); }
+pre.anteprima {
+  grid-column: 1 / -1;
+  white-space: pre-wrap;
+  font-size: .85rem;
+  background: var(--fondo);
+  border: 1px dashed var(--bordo);
+  border-radius: .5rem;
+  padding: .75rem;
+  margin: 0;
+}
+.nota { color: var(--tenue); font-size: .9rem; }
