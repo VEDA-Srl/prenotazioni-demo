@@ -111,3 +111,6 @@ button.secondario { background: transparent; color: var(--pieno); border: 1px so
   color: var(--tenue);
   border-bottom: 1px solid var(--bordo);
 }
+main.testo h2 { color: var(--testo); font-size: 1.1rem; }
+footer { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; font-size: .85rem; color: var(--tenue); }
+footer a { color: inherit; }

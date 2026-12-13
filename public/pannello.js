@@ -67,7 +67,23 @@ async function caricaCarnet() {
   const lista = document.createElement("ul");
   for (const c of elenco) {
     const voce = document.createElement("li");
-    voce.textContent = `${c.email}: ${c.rimaste} lezioni rimaste su ${c.lezioni} (dal ${c.creato.slice(8, 10)}/${c.creato.slice(5, 7)})`;
+    voce.textContent = `${c.email}: ${c.rimaste} lezioni rimaste, ${c.lezioni - c.rimaste} usate (dal ${c.creato.slice(8, 10)}/${c.creato.slice(5, 7)}) `;
+    if (c.rimaste > 0) {
+      // Dopo un rimborso fatto da Stripe: il carnet si chiude qui. Serve un secondo clic per confermare.
+      const chiudi = document.createElement("button");
+      chiudi.className = "secondario";
+      chiudi.textContent = "Chiudi dopo il rimborso";
+      chiudi.addEventListener("click", async () => {
+        if (!chiudi.dataset.conferma) {
+          chiudi.dataset.conferma = "1";
+          chiudi.textContent = "Confermi? Le lezioni rimaste non si potranno più prenotare";
+          return;
+        }
+        await chiama("/api/pannello/chiudi-carnet", { carnetId: c.id });
+        caricaCarnet();
+      });
+      voce.append(chiudi);
+    }
     lista.append(voce);
   }
   contenitore.append(lista);

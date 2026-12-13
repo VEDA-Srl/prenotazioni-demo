@@ -3,7 +3,7 @@ import { prenota, disdici } from "./prenotazioni.js";
 import { passwordGiusta, biscottoDiAccesso, biscottoDiUscita, haAccesso } from "./accesso.js";
 import { lezioniConIscritti, segnaPresenza, aggiungiLezione, annullaLezione, cancellaVecchie } from "./pannello.js";
 import { paginaPannello } from "./pagina-pannello.js";
-import { apriPagamento, riceviAvviso, elencoCarnet } from "./carnet.js";
+import { apriPagamento, riceviAvviso, elencoCarnet, chiudiCarnet } from "./carnet.js";
 
 const html = (testo) => new Response(testo, { headers: { "Content-Type": "text/html; charset=utf-8" } });
 const vaiA = (indirizzo, biscotto) =>
@@ -79,6 +79,7 @@ async function rispondi(request, env) {
     if (pathname === "/api/pannello/presenza") return Response.json(await segnaPresenza(env.DB, dati));
     if (pathname === "/api/pannello/lezione") return Response.json(await aggiungiLezione(env.DB, dati));
     if (pathname === "/api/pannello/annulla") return Response.json(await annullaLezione(env, dati));
+    if (pathname === "/api/pannello/chiudi-carnet") return Response.json(await chiudiCarnet(env.DB, dati));
     return Response.json({ errore: "Indirizzo sconosciuto." }, { status: 404 });
   }
 

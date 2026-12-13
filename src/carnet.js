@@ -91,6 +91,19 @@ export async function riceviAvviso(env, request) {
   return new Response("Ricevuto");
 }
 
+/**
+ * Per il pannello: chiude un carnet dopo il rimborso, come dicono le condizioni di vendita.
+ * Le lezioni già usate restano registrate; quelle rimaste non si possono più prenotare.
+ */
+export async function chiudiCarnet(db, { carnetId }) {
+  const { meta } = await db.prepare(
+    `UPDATE carnet SET lezioni = (SELECT COUNT(*) FROM prenotazioni p
+                                   WHERE p.carnet_id = carnet.id AND p.disdetta IS NULL)
+      WHERE id = ?`,
+  ).bind(Number(carnetId)).run();
+  return meta.changes === 1 ? { ok: true } : { errore: "Carnet non trovato." };
+}
+
 /** Per il pannello: tutti i carnet con le lezioni rimaste. */
 export async function elencoCarnet(db) {
   const { results } = await db.prepare(
