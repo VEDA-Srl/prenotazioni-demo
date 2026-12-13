@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Entra · Studio Respiro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Pannello dello studio</h1>
+    <form method="post" action="/api/entra" class="pannello-modulo">
+      <label>Password <input name="password" type="password" autocomplete="current-password" required autofocus></label>
+      <button>Entra</button>
+    </form>
+    <p id="errore" class="errore"></p>
+    <p class="nota">Nella demo la password è <strong>respiro-demo</strong>.</p>
+  </main>
+  <script>
+    if (new URLSearchParams(location.search).has("errore")) {
+      document.getElementById("errore").textContent = "Password sbagliata.";
+    }
+  </script>
+</body>
+</html>

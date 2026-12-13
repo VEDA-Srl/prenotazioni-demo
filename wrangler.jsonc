@@ -11,6 +11,8 @@
       "database_id": "00000000-0000-0000-0000-000000000000"
     }
   ],
+  // Ogni notte alle 3 (ora di Greenwich) parte la pulizia delle prenotazioni vecchie.
+  "triggers": { "crons": ["0 3 * * *"] },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
