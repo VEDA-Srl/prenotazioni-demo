@@ -1,0 +1,13 @@
+{
+  "name": "prenotazioni-studio-respiro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prenotazioni per uno studio di pilates: il progetto guida del laboratorio «Il tuo primo software con l'AI» di VEDA Academy",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}
