@@ -47,3 +47,14 @@ L'indirizzo pubblico si cambia in `wrangler.jsonc`, alla voce `routes`.
 | `public/` | le pagine, lo stile e il codice che gira nel browser |
 | `src/` | il programma che risponde alle richieste e parla con il database |
 | `migrations/` | le modifiche al database, una per file, in ordine |
+
+## Tenerlo in piedi
+
+- **Copia di sicurezza**, una volta alla settimana: `npm run backup`. Il file va in
+  `backup/`; tienine una copia fuori dal computer.
+- **Prova di ripristino**, una volta al mese: `npm run prova-ripristino -- backup/<file>.sql`
+  carica la copia in un database vuoto e conta le righe.
+- **Aggiornamenti**, una volta al mese: `npm outdated` dice cosa è vecchio; si aggiorna una
+  cosa alla volta, si prova sul computer e solo dopo si pubblica.
+- **Pulizia dei dati**: ogni notte il programma cancella le prenotazioni di più di dodici
+  mesi fa (`triggers` in `wrangler.jsonc`).

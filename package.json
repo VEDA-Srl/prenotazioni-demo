@@ -5,7 +5,9 @@
   "description": "Prenotazioni per uno studio di pilates: il progetto guida del laboratorio «Il tuo primo software con l'AI» di VEDA Academy",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "backup": "node scripts/backup.mjs",
+    "prova-ripristino": "node scripts/prova-ripristino.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.173.1"
