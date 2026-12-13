@@ -43,15 +43,20 @@ export async function aggiungiLezione(db, { inizio, tipo, posti, durata }) {
 export async function annullaLezione(env, { lezioneId }) {
   const lezione = await env.DB.prepare("SELECT * FROM lezioni WHERE id = ?").bind(Number(lezioneId)).first();
   if (!lezione) return { errore: "Lezione non trovata." };
-  await env.DB.prepare("UPDATE lezioni SET annullata = 1 WHERE id = ?").bind(lezione.id).run();
   const { results } = await env.DB.prepare(
     "SELECT nome, email FROM prenotazioni WHERE lezione_id = ? AND disdetta IS NULL",
   ).bind(lezione.id).all();
+  // Le prenotazioni della lezione annullata si chiudono: così le lezioni usate tornano nei carnet.
+  await env.DB.batch([
+    env.DB.prepare("UPDATE lezioni SET annullata = 1 WHERE id = ?").bind(lezione.id),
+    env.DB.prepare("UPDATE prenotazioni SET disdetta = ? WHERE lezione_id = ? AND disdetta IS NULL")
+      .bind(adessoARoma(), lezione.id),
+  ]);
   for (const p of results) {
     await inviaEmail(env, {
       a: p.email,
       oggetto: `Lezione annullata: ${lezione.tipo} del ${lezione.inizio.slice(8, 10)}/${lezione.inizio.slice(5, 7)}`,
-      testo: `Ciao ${p.nome},\n\nla lezione di ${lezione.tipo} delle ${lezione.inizio.slice(11, 16)} è annullata. Ci scusiamo.\n\nStudio Respiro`,
+      testo: `Ciao ${p.nome},\n\nla lezione di ${lezione.tipo} delle ${lezione.inizio.slice(11, 16)} è annullata. Se avevi usato il carnet, la lezione ti è stata restituita. Ci scusiamo.\n\nStudio Respiro`,
     });
   }
   return { ok: true, avvisati: results.length };
