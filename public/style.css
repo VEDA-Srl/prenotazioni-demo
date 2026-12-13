@@ -22,6 +22,7 @@
   }
 }
 * { box-sizing: border-box; }
+a { color: var(--accento); }
 body {
   margin: 0;
   font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -30,7 +31,8 @@ body {
 }
 main { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; color: var(--tenue); text-transform: capitalize; }
+h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; color: var(--tenue); }
+h2::first-letter { text-transform: uppercase; }
 .sottotitolo { color: var(--tenue); margin: 0 0 1.5rem; }
 .lezione {
   display: grid;

@@ -43,6 +43,11 @@ function apriModulo(riga, lezione) {
       : esito.errore;
     riga.append(messaggio);
     if (esito.ok) {
+      // Il posto appena preso va tolto anche dal conteggio che la persona ha sotto gli occhi.
+      lezione.prenotati += 1;
+      const liberi = lezione.posti - lezione.prenotati;
+      riga.querySelector(".posti").textContent =
+        liberi > 0 ? `${liberi} posti liberi su ${lezione.posti}` : "Hai preso l'ultimo posto";
       modulo.remove();
       riga.querySelector("button")?.remove();
       if (esito.anteprima) {
