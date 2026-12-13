@@ -1,10 +1,3 @@
-// Per ora le lezioni sono scritte a mano: servono solo a vedere come appare il calendario.
-const lezioni = [
-  { id: 1, inizio: "2026-12-15T09:00", tipo: "Pilates matwork", posti: 8, prenotati: 3 },
-  { id: 2, inizio: "2026-12-15T18:30", tipo: "Pilates per la schiena", posti: 8, prenotati: 8 },
-  { id: 3, inizio: "2026-12-16T12:30", tipo: "Pilates matwork", posti: 8, prenotati: 5 },
-];
-
 const giorno = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric", month: "long" });
 
 function mostra(lezioni) {
@@ -34,4 +27,13 @@ function mostra(lezioni) {
   }
 }
 
-mostra(lezioni);
+async function carica() {
+  const risposta = await fetch("/api/lezioni");
+  if (!risposta.ok) {
+    document.getElementById("calendario").textContent = "Non riesco a caricare le lezioni. Riprova fra poco.";
+    return;
+  }
+  mostra(await risposta.json());
+}
+
+carica();

@@ -3,6 +3,14 @@
   "name": "prenotazioni-studio-respiro",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      // Il database: lezioni e prenotazioni. L'id si ottiene con «npx wrangler d1 create prenotazioni».
+      "binding": "DB",
+      "database_name": "prenotazioni",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
