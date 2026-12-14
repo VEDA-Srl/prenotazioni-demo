@@ -4,7 +4,7 @@ Il progetto guida del laboratorio **«Il tuo primo software con l'AI»** di
 [VEDA Academy](https://academy.veda.consulting). Lo studio e i dati sono inventati.
 
 Demo online: [prenotazioni-demo.veda.consulting](https://prenotazioni-demo.veda.consulting)
-(password del pannello: `respiro-demo`; il pagamento del carnet, nella demo, non è attivo).
+(password del pannello: `respiro-demo`; pagamenti solo in modalità di prova).
 
 Ogni lezione del laboratorio corrisponde a un punto salvato nella storia del progetto
 («Lezione 4, passo 1», «Lezione 5», ...). Se il tuo progetto si blocca, confrontalo con il
